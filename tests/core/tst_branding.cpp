@@ -13,9 +13,12 @@ class TestBranding : public QObject
 private slots:
     void nameIsBrandAndEdition()
     {
+        // "<brand> <edition>", or the brand alone when the product has no edition.
         QVERIFY(!branding::brand().isEmpty());
-        QVERIFY(!branding::edition().isEmpty());
-        QCOMPARE(branding::name(), branding::brand() + u" "_s + branding::edition());
+        if (branding::edition().isEmpty())
+            QCOMPARE(branding::name(), branding::brand());
+        else
+            QCOMPARE(branding::name(), branding::brand() + u" "_s + branding::edition());
     }
 
     void setlistsAreJsonFiles()
