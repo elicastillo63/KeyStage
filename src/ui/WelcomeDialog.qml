@@ -68,6 +68,7 @@ StageDialog {
             }
         }
         Rectangle {
+            visible: welcome.community.discordUrl !== ""
             Layout.fillWidth: true
             Layout.margins: Theme.spacingLarge
             implicitHeight: invite.implicitHeight + 24

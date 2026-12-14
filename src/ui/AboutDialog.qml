@@ -87,7 +87,8 @@ StageDialog {
                 objectName: "aboutSupport"
                 Layout.preferredHeight: Theme.touchTarget
                 text: qsTr("♥ Support…")
-                tip: qsTr("Star it, join the Discord, donate or sponsor: every way to help")
+                // (No Discord or donations yet: that tip is kept only for the translations.)
+                readonly property string helpTip: qsTr("Star it, join the Discord, donate or sponsor: every way to help")
                 onClicked: {
                     about.close()
                     about.supportRequested()

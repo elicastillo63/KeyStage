@@ -73,7 +73,7 @@ StageDialog {
                         { icon: "▶", name: qsTr("Subscribe on YouTube"), why: qsTr("New features, and how to get the most from them."), url: support.community.videosUrl },
                         { icon: "♥", name: qsTr("Sponsor"), why: qsTr("Ongoing support, through GitHub Sponsors."), url: support.community.sponsorUrl },
                         { icon: "💡", name: qsTr("Report a bug or an idea"), why: qsTr("What breaks and what's missing decides what comes next."), url: support.community.issuesUrl }
-                    ]
+                    ].filter(w => w.url !== "") // (a way with no link of its own is not offered)
                     delegate: RowLayout {
                         id: way
                         required property var modelData

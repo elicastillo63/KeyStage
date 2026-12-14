@@ -111,17 +111,17 @@ bool CommunityController::asksOff() const
 
 QString CommunityController::discordUrl()
 {
-    return u"https://discord.gg/BGn8Ujh37m"_s;
+    return {}; // (none of this product's own yet: its button is hidden)
 }
 
 QString CommunityController::sponsorUrl()
 {
-    return u"https://github.com/sponsors/xDarkzx"_s;
+    return {}; // (none of this product's own yet: its button is hidden)
 }
 
 QString CommunityController::donateUrl()
 {
-    return u"https://buymeacoffee.com/ddazomnike"_s;
+    return {}; // (none of this product's own yet: its button is hidden)
 }
 
 QString CommunityController::supportPageUrl()
@@ -131,7 +131,7 @@ QString CommunityController::supportPageUrl()
 
 QString CommunityController::videosUrl()
 {
-    return u"https://www.youtube.com/playlist?list=PLQp8ULNqWrb4"_s;
+    return {}; // (none of this product's own yet: its button is hidden)
 }
 
 QString CommunityController::issuesUrl()

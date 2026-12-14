@@ -68,7 +68,8 @@ StageDialog {
                 Layout.preferredHeight: Theme.touchTarget
                 focusPolicy: Qt.TabFocus
                 text: qsTr("♥ Support")
-                tip: qsTr("Donate once, or sponsor it on GitHub")
+                // (No donations yet: the tip that offered them is kept only for the translations.)
+                readonly property string donateTip: qsTr("Donate once, or sponsor it on GitHub")
                 onClicked: news.openLink(news.community.supportPageUrl)
             }
             StageButton {
@@ -80,6 +81,7 @@ StageDialog {
                 onClicked: news.openLink(Branding.website)
             }
             StageButton {
+                visible: news.community.discordUrl !== ""
                 Layout.preferredHeight: Theme.touchTarget
                 focusPolicy: Qt.TabFocus
                 text: qsTr("💬 Discord")

@@ -8,9 +8,9 @@ name: Mac
   push:
     tags: ["v*"]
 
-# Reads the code only (caches and artifacts use their own tokens).
+# Writes only to publish a release tag's files on its GitHub Release.
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   mac:
@@ -113,6 +113,18 @@ jobs:
           name: KeyStage-mac-${{ matrix.arch }}
           path: build/${{ matrix.preset }}/*.dmg
           if-no-files-found: error
+
+      # On a release tag: the files go on the tag's GitHub Release (made by
+      # whichever system finishes first; the others add theirs).
+      - name: Publish on the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          gh release view "$tag" >/dev/null 2>&1 ||
+            gh release create "$tag" --title "KeyStage $tag" --prerelease --generate-notes || true
+          gh release upload "$tag" build/${{ matrix.preset }}/*.dmg --clobber
 
       # Always: which tests ran and which skipped (ctest prints only failures).
       - name: Upload test logs
