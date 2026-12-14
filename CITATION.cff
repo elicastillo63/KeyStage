@@ -10,8 +10,8 @@ authors:
 repository-code: "https://github.com/elicastillo63/KeyStage"
 url: "https://github.com/elicastillo63/KeyStage"
 license: GPL-3.0-or-later
-version: 0.14.0
-date-released: 2026-12-07
+version: 0.14.1
+date-released: 2026-12-14
 keywords:
   - live performance
   - keyboard

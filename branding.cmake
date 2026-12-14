@@ -11,7 +11,7 @@
 set(PRODUCT_BRAND "KeyStage")                  # the family name
 set(PRODUCT_EDITION "")                    # this product in the family
 set(PRODUCT_NAME "KeyStage")
-set(PRODUCT_VERSION "0.14.0")
+set(PRODUCT_VERSION "0.14.1")
 
 # Windows settings live under HKCU\Software\<ORGANIZATION>\<PRODUCT_NAME>,
 # logs and caches under %LOCALAPPDATA%\<ORGANIZATION>\<PRODUCT_NAME>.
