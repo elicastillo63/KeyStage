@@ -33,7 +33,7 @@ Downloads for every version are on the
   off. It only listens on your own computer: nothing is opened to the
   network. See Help > AI control.
 
-## [0.14.1] - 2026-12-14
+## [0.14.1] - 2026-12-14 (alpha)
 
 ### Changed
 
