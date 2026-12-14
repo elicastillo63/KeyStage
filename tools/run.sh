@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds (if needed) and starts GigChain Keys on Linux (or WSL, through WSLg),
+# Builds (if needed) and starts KeyStage on Linux (or WSL, through WSLg),
 # as tools\run.ps1 does on Windows. Plugin windows are X11 windows, so the app
 # runs through Qt's X11 platform (xcb) unless QT_QPA_PLATFORM says otherwise.
 # Its log: ~/.cache/gigchain/run.log (the app also keeps its own log file).

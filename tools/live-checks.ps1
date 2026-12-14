@@ -21,8 +21,8 @@ function Write-Report([string]$text) { Add-Content -Path $report -Value $text -E
 # (Checked before the build, and again before every check: an app opened
 # meanwhile is never driven.)
 function Test-Closed {
-    if (-not (Get-Process GigChainKeys -ErrorAction SilentlyContinue)) { return $true }
-    Write-Report 'GigChain Keys is running: the live checks need it closed (the rest were not run)'
+    if (-not (Get-Process KeyStage -ErrorAction SilentlyContinue)) { return $true }
+    Write-Report 'KeyStage is running: the live checks need it closed (the rest were not run)'
     return $false
 }
 
@@ -67,7 +67,7 @@ foreach ($check in $checks) {
     # (Whatever happened, this run's app is not left running for the next check:
     # only this checkout's dev build is ended, never another copy.)
     Start-Sleep -Seconds 3
-    Get-Process GigChainKeys -ErrorAction SilentlyContinue | Where-Object { $_.Path -like $ours } | Stop-Process -Force
+    Get-Process KeyStage -ErrorAction SilentlyContinue | Where-Object { $_.Path -like $ours } | Stop-Process -Force
     $verdict = if ($code -eq 0) { 'PASS' } else { $failed++; "FAIL (exit $code)" }
     Write-Report "   $verdict"
     Add-Content -Path (Join-Path $outDir 'summary.log') -Value "$stamp $($check.Name) $verdict" -Encoding utf8

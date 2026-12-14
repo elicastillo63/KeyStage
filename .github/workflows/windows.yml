@@ -1,0 +1,92 @@
+name: Windows installer
+
+# Builds what you download for Windows: the KeyStage installer
+# (KeyStage-<version>-x64-setup.exe) and a portable zip, with tools/package.ps1.
+# Start it by hand (Actions -> Windows installer -> Run workflow) or push a
+# release tag (v*). The files appear under the run's "Artifacts", and on a
+# tag also as a GitHub Release.
+
+"on":
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write # (to publish the release on a tag)
+
+jobs:
+  package:
+    runs-on: windows-latest
+    env:
+      VCPKG_ROOT: ${{ github.workspace }}\..\vcpkg
+      VCPKG_BINARY_SOURCES: clear;files,${{ github.workspace }}\..\vcpkg-cache,readwrite
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: "6.10.2"
+          arch: win64_msvc2022_64
+          modules: qtmultimedia
+          cache: true
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup --no-progress -y
+          }
+
+      - name: Get vcpkg
+        shell: pwsh
+        run: |
+          $baseline = (Get-Content vcpkg.json | ConvertFrom-Json).'builtin-baseline'
+          git clone --quiet https://github.com/microsoft/vcpkg "$env:VCPKG_ROOT"
+          git -C "$env:VCPKG_ROOT" checkout --quiet $baseline
+          & "$env:VCPKG_ROOT\bootstrap-vcpkg.bat" -disableMetrics
+          New-Item -ItemType Directory -Force "${{ github.workspace }}\..\vcpkg-cache" | Out-Null
+
+      - name: Cache vcpkg packages
+        uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}\..\vcpkg-cache
+          key: vcpkg-release-${{ hashFiles('vcpkg.json', 'triplets/**') }}
+          restore-keys: vcpkg-release-
+
+      - name: Piano samples
+        uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}\..\piano-samples
+          key: piano-samples-2e91c9aa7b16d936f035963149df1fe4cbd65911116fb3e3ea6daca52e92024b
+
+      # Release build, every test, then the installer and the zip in dist\.
+      - name: Build, test and package
+        shell: pwsh
+        run: .\tools\package.ps1
+
+      - name: Upload the installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: KeyStage-windows
+          path: dist/*
+          if-no-files-found: error
+
+      - name: Upload test logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-logs-windows
+          path: |
+            build/release/tests/**/*.log
+            build/release/Testing/Temporary/LastTest.log
+          if-no-files-found: ignore
+
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" (Get-ChildItem dist\*).FullName --title "KeyStage ${{ github.ref_name }}" --prerelease --generate-notes

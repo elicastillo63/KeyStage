@@ -1,11 +1,11 @@
 name: Feature request
-description: An idea that would make GigChain Keys better on stage or in practice
+description: An idea that would make KeyStage better on stage or in practice
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        Ideas are welcome. Check the [roadmap](https://github.com/xDarkzx/GigChain-Keys/blob/main/docs/ROADMAP.md)
+        Ideas are welcome. Check the [roadmap](https://github.com/elicastillo63/KeyStage/blob/main/docs/ROADMAP.md)
         first: it may already be planned.
   - type: textarea
     id: problem

@@ -1,6 +1,6 @@
 # Sound and your keyboard
 
-Before anything plays, GigChain Keys needs to know two things: **where the
+Before anything plays, KeyStage needs to know two things: **where the
 sound goes** (your audio interface or speakers) and **where the notes come
 from** (your MIDI keyboard). Both are in **Settings** (the button at the top
 right, or **Ctrl+,**).
@@ -15,14 +15,14 @@ Open **Settings > Audio**.
    On Linux the system driver is PulseAudio (or PipeWire, which stands in
    for it). **JACK** gives the lowest delay. On PipeWire (most current
    distributions), JACK's devices are there only when the app is started
-   with `pw-jack`: the menu entry, the `gigchain-keys` command and the
+   with `pw-jack`: the menu entry, the `keystage` command and the
    AppImage do that for you when `pw-jack` is installed (the .deb installs
    it unless you said no to recommended packages). If a JACK device you
    chose is missing, the app says so and plays through the system driver
    meanwhile: install `pw-jack` and start the app again. On Ubuntu 24.04
    and later, and on Debian, type `sudo apt install pipewire-jack`; on
    Ubuntu 22.04, `sudo apt install pipewire-audio-client-libraries`.
-   (`GIGCHAIN_NO_PW_JACK=1 gigchain-keys` starts it without `pw-jack`.)
+   (`GIGCHAIN_NO_PW_JACK=1 keystage` starts it without `pw-jack`.)
 
    **Linux: realtime priority.** The audio, and plugins running through
    Wine (yabridge), need realtime priority, or they drop out several times
@@ -71,7 +71,7 @@ Every pair has the safety limiter too. A pair the interface does not have
 
 **● Rec** in the toolbar records what the audience hears (the mix, after the
 safety limiter) until you click **● Stop rec**. The recording is a WAV file
-in your **Music** folder, in **GigChain Keys Recordings**, named for the date
+in your **Music** folder, in **KeyStage Recordings**, named for the date
 and the setlist; the app says where when it stops. A full disk stops the
 recording and says so; what was recorded is kept.
 

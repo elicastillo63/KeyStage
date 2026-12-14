@@ -24,10 +24,10 @@ echo 'void binder(void) __asm__("dyld_stub_binder"); void binder(void) {}' > "$w
 echo 'int main(void) { return 0; }' > "$work/main.c"
 
 build="$work/build/mac-release"
-app="$build/GigChain Keys.app/Contents"
+app="$build/KeyStage.app/Contents"
 mkdir -p "$app/MacOS" "$app/Resources" "$build/installer" "$build/_deps/vst3sdk-src"
-"${CC[@]}" "$work/libSystem.B.dylib" "$work/main.c" -o "$app/MacOS/GigChain Keys"
-"${CC[@]}" "$work/libSystem.B.dylib" "$work/main.c" -o "$app/MacOS/GigChainKeysScan"
+"${CC[@]}" "$work/libSystem.B.dylib" "$work/main.c" -o "$app/MacOS/KeyStage"
+"${CC[@]}" "$work/libSystem.B.dylib" "$work/main.c" -o "$app/MacOS/KeyStageScan"
 echo notices > "$build/installer/THIRD-PARTY-NOTICES.txt"
 echo vst3 > "$build/_deps/vst3sdk-src/LICENSE.txt"
 for port in rtaudio rtmidi tl-expected fluidsynth gcem; do
@@ -67,14 +67,14 @@ check() { if eval "$2"; then echo "PASS: $1"; else echo "FAIL: $1"; fail=1; fi; 
 
 PATH="$bin:$PATH" QT_ROOT_DIR="$work/qt" bash "$ROOT/tools/package-mac.sh" "$build" 9.9.9 > "$work/out.txt" 2>&1 ||
     { echo "FAIL: packaging stopped:"; cat "$work/out.txt"; exit 1; }
-check "macdeployqt was given the scanner too" 'grep -q "executable=.*GigChainKeysScan" "$log"'
+check "macdeployqt was given the scanner too" 'grep -q "executable=.*KeyStageScan" "$log"'
 check "the licences were in the app before it was signed" 'grep -q "codesign --force.*licences=fluidsynth.txt gcem.txt rtaudio.txt rtmidi.txt tl-expected.txt vst3sdk.txt" "$log"'
 check "the app carries the licence and the notices" '[ -f "$app/Resources/LICENSE.txt" ] && [ -f "$app/Resources/THIRD-PARTY-NOTICES.txt" ]'
 check "the .dmg holds the app, Applications, the licence, the notices and the licences folder" \
-    'grep -qx "./GigChain Keys.app" "$work/dmg-contents.txt" && grep -qx "./Applications" "$work/dmg-contents.txt" &&
+    'grep -qx "./KeyStage.app" "$work/dmg-contents.txt" && grep -qx "./Applications" "$work/dmg-contents.txt" &&
      grep -qx "./LICENSE.txt" "$work/dmg-contents.txt" && grep -qx "./THIRD-PARTY-NOTICES.txt" "$work/dmg-contents.txt" &&
      grep -qx "./licenses/vst3sdk.txt" "$work/dmg-contents.txt"'
-check "the .dmg is named with the version" 'grep -q "GigChain Keys-9.9.9-arm64.dmg" "$log"'
+check "the .dmg is named with the version" 'grep -q "KeyStage-9.9.9-arm64.dmg" "$log"'
 
 # Intel (#79): an Apple Silicon app is refused under the Intel name...
 if PATH="$bin:$PATH" QT_ROOT_DIR="$work/qt" bash "$ROOT/tools/package-mac.sh" "$build" 9.9.9 x86_64 > "$work/out3.txt" 2>&1; then
@@ -85,14 +85,14 @@ fi
 # ... and an Intel app is packaged with the Intel libraries' licences, named so.
 ICC=(clang-18 --target=x86_64-apple-macos13 -fuse-ld=lld -nostdlib -Wl,-platform_version,macos,13.0,13.0)
 "${ICC[@]}" -shared -Wl,-install_name,/usr/lib/libSystem.B.dylib "$work/system.c" -o "$work/libSystem-x86.B.dylib"
-"${ICC[@]}" "$work/libSystem-x86.B.dylib" "$work/main.c" -o "$app/MacOS/GigChain Keys"
-"${ICC[@]}" "$work/libSystem-x86.B.dylib" "$work/main.c" -o "$app/MacOS/GigChainKeysScan"
+"${ICC[@]}" "$work/libSystem-x86.B.dylib" "$work/main.c" -o "$app/MacOS/KeyStage"
+"${ICC[@]}" "$work/libSystem-x86.B.dylib" "$work/main.c" -o "$app/MacOS/KeyStageScan"
 for port in rtaudio rtmidi tl-expected fluidsynth gcem; do
     mkdir -p "$build/vcpkg_installed/x64-osx-13/share/$port"
     echo "$port" > "$build/vcpkg_installed/x64-osx-13/share/$port/copyright"
 done
 if PATH="$bin:$PATH" QT_ROOT_DIR="$work/qt" bash "$ROOT/tools/package-mac.sh" "$build" 9.9.9 x86_64 > "$work/out4.txt" 2>&1; then
-    check "the Intel .dmg is named for Intel" 'grep -q "GigChain Keys-9.9.9-x86_64.dmg" "$log"'
+    check "the Intel .dmg is named for Intel" 'grep -q "KeyStage-9.9.9-x86_64.dmg" "$log"'
 else
     echo "FAIL: the Intel app was not packaged:"; cat "$work/out4.txt"; fail=1
 fi

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds GigChain Keys on Linux (or WSL) and runs every test: the Linux
+# Builds KeyStage on Linux (or WSL) and runs every test: the Linux
 # counterpart of tools\verify.ps1's build and test steps.
 #   bash tools/verify.sh              the debug build, every test
 #   bash tools/verify.sh <regex>      only the tests matching <regex>

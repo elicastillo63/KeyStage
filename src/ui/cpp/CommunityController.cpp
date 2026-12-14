@@ -126,7 +126,7 @@ QString CommunityController::donateUrl()
 
 QString CommunityController::supportPageUrl()
 {
-    return branding::homepage() + u"/support.html"_s; // (the product's name only in branding.cmake)
+    return branding::homepage(); // (the project page: no separate support site yet)
 }
 
 QString CommunityController::videosUrl()

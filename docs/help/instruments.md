@@ -1,6 +1,6 @@
 # Instruments and effects
 
-GigChain Keys plays **VST3 and VST2 plugins**: pianos, organs, synths,
+KeyStage plays **VST3 and VST2 plugins**: pianos, organs, synths,
 strings, and effects such as reverbs and delays. It finds the plugins
 installed on your computer by itself (on Windows VST3 in *C:\Program
 Files\Common Files\VST3*, VST2 in the folder your installers chose, such as
@@ -14,8 +14,8 @@ Waves' do), are not played yet.
 
 ## The built-in instruments: Saw Stack Pro, Piano Pro and Pads Pro
 
-Three instruments come with GigChain Keys (and the SoundFont Player, below), in the **Instruments** list as
-*Built into GigChain Keys*. Their windows are the app's own, in the same
+Three instruments come with KeyStage (and the SoundFont Player, below), in the **Instruments** list as
+*Built into KeyStage*. Their windows are the app's own, in the same
 style, and work the same way:
 
 - **The type**, in the middle of the top bar: click its name for the list, or
@@ -72,7 +72,7 @@ much playing harder makes it louder (none at first).
 ## The SoundFont Player
 
 The **SoundFont Player** (also in the Instruments list, *Built into
-GigChain Keys*) plays SoundFont files (**.sf2**): a whole General MIDI set
+KeyStage*) plays SoundFont files (**.sf2**): a whole General MIDI set
 of 128 sounds, or one instrument. Thousands are free online. It works as FL
 Studio's SoundFont Player does:
 
@@ -138,7 +138,7 @@ the mixer (**PADS**, before **Aux**), as a channel has:
   from the browser onto the strip, or right-click the slot and pick **A VST
   instrument…**. Its window opens: choose its sound there (click the slot to
   open it again). Choosing another sound in it plays at once on the held
-  chord. GigChain Keys remembers it and the sound you chose. **Pads Pro
+  chord. KeyStage remembers it and the sound you chose. **Pads Pro
   (built in)** in the same menu goes back. With a VST, its own window has
   the filter and movement, so **Filter · Shimmer** and **Motion** leave the
   panel.
@@ -148,13 +148,13 @@ the mixer (**PADS**, before **Aux**), as a channel has:
 - **The fader** with its meter, **M** to mute, and (with an interface that
   has more than two outputs) where it plays.
 
-The pad never starts by itself when GigChain Keys opens. **Panic** stops it
+The pad never starts by itself when KeyStage opens. **Panic** stops it
 too. Its sound, effects, fade, volume and place are remembered.
 
 ## The built-in effects: Squash, Enhance and Sidechain
 
-Three effects come with GigChain Keys, in the **Add Effect** menu as *Built
-into GigChain Keys*. They work after any instrument, your VSTs too. Click
+Three effects come with KeyStage, in the **Add Effect** menu as *Built
+into KeyStage*. They work after any instrument, your VSTs too. Click
 one in a channel's effects to open its window; its settings are saved with
 the song.
 
@@ -215,7 +215,7 @@ with a **Get it** button to its download page:
   sfizz player.
 
 Install them as their makers say (choose **VST3** when asked), then close and
-reopen GigChain Keys: it finds new instruments when it starts.
+reopen KeyStage: it finds new instruments when it starts.
 
 ## Load an instrument
 
@@ -265,8 +265,8 @@ An instrument shows in one place at a time (most plugins can only draw one
 window). While it is in a window, the Instrument tab says so, with **Show
 window** and **Reattach**.
 
-The window that follows the channel you select is remembered: close GigChain
-Keys with it detached and it opens again where you left it, on the same
+The window that follows the channel you select is remembered: close KeyStage
+with it detached and it opens again where you left it, on the same
 screen and at the same size. If that screen isn't plugged in, it opens over
 the main window instead.
 
@@ -360,7 +360,7 @@ goes:
   into a window to drag onto another screen. Close that window (or press
   Ctrl+Shift+M again) to put it back.
 
-GigChain Keys remembers where you put the mixer, and its window opens again
+KeyStage remembers where you put the mixer, and its window opens again
 where you left it, unless that screen isn't plugged in (then it opens over
 the main window). It works the same in Edit and in Perform.
 

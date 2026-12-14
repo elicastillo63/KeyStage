@@ -47,7 +47,7 @@ jobs:
 
   build-and-test:
     needs: changes
-    # GigChain Keys is Windows-first (WASAPI/ASIO, VST3 HWND editors); the Mac
+    # KeyStage is Windows-first (WASAPI/ASIO, VST3 HWND editors); the Mac
     # build is mac.yml, Linux is checked at home (tools/verify.sh).
     runs-on: windows-latest
     strategy:

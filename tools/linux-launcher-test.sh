@@ -28,7 +28,7 @@ chmod +x "$work/opt/bin/app" "$work/bin/pw-jack"
 
 # The launcher as the .deb installs it (the app's path), and as the
 # AppImage's AppRun (next to it, wherever the AppImage is).
-names=(-e "s|@ORGANIZATION@|GigChain|" -e "s|@NAME@|GigChain Keys|") # (as tools/package-linux.sh)
+names=(-e "s|@ORGANIZATION@|KeyStage|" -e "s|@NAME@|KeyStage|") # (as tools/package-linux.sh)
 sed -e "s|^APP=@APP@\$|APP=\"$work/opt/bin/app\"|" "${names[@]}" "$ROOT/tools/linux-launcher.sh" > "$work/launcher"
 sed -e 's|^APP=@APP@$|APP="${APPDIR:-$(dirname "$(readlink -f "$0")")}/opt/bin/app"|' "${names[@]}" \
     "$ROOT/tools/linux-launcher.sh" > "$work/AppRun"
@@ -37,8 +37,8 @@ grep -q '^[^#]*@[A-Z][A-Z]*@' "$work/launcher" "$work/AppRun" && { echo "FAIL: a
 
 # Saved settings, as Qt writes them (~/.config/<organization>/<name>.conf).
 settings() { # <folder> <file contents>
-    mkdir -p "$1/GigChain"
-    printf '%b' "$2" > "$1/GigChain/GigChain Keys.conf"
+    mkdir -p "$1/KeyStage"
+    printf '%b' "$2" > "$1/KeyStage/KeyStage.conf"
 }
 settings "$work/cfg-256" '[General]\nbufferFrames=999\n\n[audio]\ndriver=jack\nbufferFrames=256\nsampleRate=48000\n'
 settings "$work/cfg-own-rate" '[audio]\nbufferFrames=128\nsampleRate=0\n'

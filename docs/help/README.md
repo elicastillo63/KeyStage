@@ -1,4 +1,4 @@
-# GigChain Keys user guide
+# KeyStage user guide
 
 The same guide is built into the app: press **F1**, or click **Help → User guide**.
 

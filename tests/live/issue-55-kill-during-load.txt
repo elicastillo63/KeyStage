@@ -8,13 +8,13 @@ call document addSong
 mark
 call document addChannel "C:/Program Files/Common Files/VST3/Arturia/Analog Lab V.vst3" "Analog Lab V"
 wait "Plugin Analog Lab V ready in" 60000 $mark
-call document saveAs "$tmp/issue55.gigchain.json"
+call document saveAs "$tmp/issue55.keystage.json"
 expect result == true
 
 # An empty setlist, then the saved one again: Analog Lab loads, and the app is killed while it does.
 call document newSetlist
 sleep 1000
-kill-at "Loading plugin Analog Lab V" 60000 call document open "$tmp/issue55.gigchain.json"
+kill-at "Loading plugin Analog Lab V" 60000 call document open "$tmp/issue55.keystage.json"
 sleep 2000
 
 # The next start: no crash report, so Analog Lab stays on (noted once, not blocked).
@@ -25,7 +25,7 @@ expect blockedPlugins empty
 log $mark "closed while loading .*Analog Lab V"
 expect lines contains stays on
 mark
-call document open "$tmp/issue55.gigchain.json"
+call document open "$tmp/issue55.keystage.json"
 wait "Plugin Analog Lab V ready in" 60000 $mark
 status
 expect loadedPlugins >= 1

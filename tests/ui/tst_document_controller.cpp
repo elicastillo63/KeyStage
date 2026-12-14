@@ -179,7 +179,7 @@ private slots:
         verse.sort();
         m_doc->setSelectedChannel(2);
         const core::ChannelId chosen = channelId(2);
-        QVERIFY(m_doc->saveAs(path(u"moved.gigchain"_s)));
+        QVERIFY(m_doc->saveAs(path(u"moved.keystage"_s)));
         QVERIFY(!m_doc->isDirty());
         const auto names = [this] {
             QStringList list;
@@ -343,8 +343,8 @@ private slots:
         QVERIFY(m_doc->isDirty());
         QVERIFY(m_doc->saveAs(path(u"gig"_s)));
         QVERIFY(!m_doc->isDirty());
-        QCOMPARE(m_doc->displayName(), u"gig.gigchain"_s);
-        QVERIFY(QFile::exists(path(u"gig.gigchain"_s)));
+        QCOMPARE(m_doc->displayName(), u"gig.keystage"_s);
+        QVERIFY(QFile::exists(path(u"gig.keystage"_s)));
     }
 
     // Every save keeps the file it replaces (the newest ten), in a folder of
@@ -352,7 +352,7 @@ private slots:
     void eachSaveKeepsABackupOfTheOneBefore()
     {
         QDir(DocumentController::backupFolder()).removeRecursively();
-        QVERIFY(m_doc->saveAs(path(u"gig.gigchain"_s))); // new: nothing to keep
+        QVERIFY(m_doc->saveAs(path(u"gig.keystage"_s))); // new: nothing to keep
         QVERIFY(QDir(DocumentController::backupFolder()).isEmpty(QDir::AllEntries | QDir::NoDotAndDotDot));
         QVERIFY(m_doc->addSong());
         QVERIFY(m_doc->save());
@@ -376,17 +376,17 @@ private slots:
         QDir(DocumentController::backupFolder()).removeRecursively();
     }
 
-    // A setlist from before the .gigchain type is moved to the new name on
+    // A setlist from before the .keystage type is moved to the new name on
     // save (the old file goes): it is backed up first.
     void anOlderSetlistIsBackedUpBeforeItGoes()
     {
         QDir(DocumentController::backupFolder()).removeRecursively();
-        QVERIFY(m_doc->saveAs(path(u"old.gigchain.json"_s)));
+        QVERIFY(m_doc->saveAs(path(u"old.keystage.json"_s)));
         QVERIFY(m_doc->addSong());
         QVERIFY(m_doc->save());
-        QVERIFY(!QFile::exists(path(u"old.gigchain.json"_s)));
+        QVERIFY(!QFile::exists(path(u"old.keystage.json"_s)));
         const QStringList folders = QDir(DocumentController::backupFolder()).entryList(QDir::Dirs | QDir::NoDotAndDotDot);
-        QVERIFY2(std::ranges::any_of(folders, [](const QString& f) { return f.startsWith(u"old.gigchain ("_s); }),
+        QVERIFY2(std::ranges::any_of(folders, [](const QString& f) { return f.startsWith(u"old.keystage ("_s); }),
                  qPrintable(folders.join(u", "_s)));
         QDir(DocumentController::backupFolder()).removeRecursively();
     }
@@ -395,7 +395,7 @@ private slots:
     // performing; going into Perform saves it first; off, nothing.
     void autosaveKeepsChangesButNeverMidShow()
     {
-        QVERIFY(m_doc->saveAs(path(u"gig.gigchain"_s)));
+        QVERIFY(m_doc->saveAs(path(u"gig.keystage"_s)));
         m_doc->setAutosaveMinutes(5);
         QVERIFY(m_doc->addSong());
         m_doc->setPerforming(true); // going on stage: saved first
@@ -409,36 +409,36 @@ private slots:
         QDir(DocumentController::backupFolder()).removeRecursively();
     }
 
-    // A setlist from before the .gigchain file type: saving it moves it to
+    // A setlist from before the .keystage file type: saving it moves it to
     // the new name (the old file goes, the recent list follows).
     void anOlderSetlistIsSavedAsTheNewFileType()
     {
-        QVERIFY(m_doc->saveAs(path(u"old.gigchain.json"_s)));
-        QVERIFY(m_doc->open(path(u"old.gigchain.json"_s)));
+        QVERIFY(m_doc->saveAs(path(u"old.keystage.json"_s)));
+        QVERIFY(m_doc->open(path(u"old.keystage.json"_s)));
         QVERIFY(m_doc->addSong());
         QVERIFY(m_doc->save());
-        QCOMPARE(m_doc->filePath(), path(u"old.gigchain"_s));
-        QVERIFY(QFile::exists(path(u"old.gigchain"_s)));
-        QVERIFY(!QFile::exists(path(u"old.gigchain.json"_s)));
-        QCOMPARE(m_doc->recentFiles().first(), path(u"old.gigchain"_s));
-        QVERIFY(!m_doc->recentFiles().contains(path(u"old.gigchain.json"_s)));
+        QCOMPARE(m_doc->filePath(), path(u"old.keystage"_s));
+        QVERIFY(QFile::exists(path(u"old.keystage"_s)));
+        QVERIFY(!QFile::exists(path(u"old.keystage.json"_s)));
+        QCOMPARE(m_doc->recentFiles().first(), path(u"old.keystage"_s));
+        QVERIFY(!m_doc->recentFiles().contains(path(u"old.keystage.json"_s)));
         QCOMPARE(m_doc->recentSetlists().first().toMap().value(u"name"_s).toString(), u"old"_s);
-        QVERIFY(m_doc->open(path(u"old.gigchain"_s)));
+        QVERIFY(m_doc->open(path(u"old.keystage"_s)));
         QCOMPARE(m_doc->setlist().songs.size(), std::size_t{2});
     }
 
     // ... but never over another setlist that already has the new name.
     void savingAnOlderSetlistNeverOverwritesAnother()
     {
-        QVERIFY(m_doc->saveAs(path(u"gig.gigchain"_s))); // one song
+        QVERIFY(m_doc->saveAs(path(u"gig.keystage"_s))); // one song
         QVERIFY(m_doc->addSong());
-        QVERIFY(m_doc->saveAs(path(u"gig.gigchain.json"_s))); // two songs
+        QVERIFY(m_doc->saveAs(path(u"gig.keystage.json"_s))); // two songs
         QVERIFY(m_doc->addSong());
         QVERIFY(m_doc->save());
-        QCOMPARE(m_doc->filePath(), path(u"gig.gigchain.json"_s));
-        QVERIFY(m_doc->open(path(u"gig.gigchain"_s)));
+        QCOMPARE(m_doc->filePath(), path(u"gig.keystage.json"_s));
+        QVERIFY(m_doc->open(path(u"gig.keystage"_s)));
         QCOMPARE(m_doc->setlist().songs.size(), std::size_t{1}); // untouched
-        QVERIFY(m_doc->open(path(u"gig.gigchain.json"_s)));
+        QVERIFY(m_doc->open(path(u"gig.keystage.json"_s)));
         QCOMPARE(m_doc->setlist().songs.size(), std::size_t{3});
     }
 
@@ -451,7 +451,7 @@ private slots:
     void failedSaveKeepsDirty()
     {
         QVERIFY(m_doc->addSong());
-        QVERIFY(!m_doc->saveAs(path(u"missing/folder/gig.gigchain.json"_s)));
+        QVERIFY(!m_doc->saveAs(path(u"missing/folder/gig.keystage.json"_s)));
         QVERIFY(m_doc->isDirty());
         QVERIFY(!m_doc->lastError().isEmpty());
     }
@@ -460,11 +460,11 @@ private slots:
     {
         QVERIFY(m_doc->addSong());
         {
-            QFile bad(path(u"bad.gigchain.json"_s));
+            QFile bad(path(u"bad.keystage.json"_s));
             QVERIFY(bad.open(QIODevice::WriteOnly));
             bad.write("{ not json");
         }
-        QVERIFY(!m_doc->open(path(u"bad.gigchain.json"_s)));
+        QVERIFY(!m_doc->open(path(u"bad.keystage.json"_s)));
         QVERIFY(!m_doc->lastError().isEmpty());
         QVERIFY(m_doc->isDirty());
         QCOMPARE(m_doc->setlist().songs.size(), std::size_t{2});
@@ -593,67 +593,67 @@ private slots:
 
     void startsOnTheStartScreenByDefault()
     {
-        QVERIFY(m_doc->saveAs(path(u"gig.gigchain.json"_s)));
-        QVERIFY(m_doc->open(path(u"gig.gigchain.json"_s)));
+        QVERIFY(m_doc->saveAs(path(u"gig.keystage.json"_s)));
+        QVERIFY(m_doc->open(path(u"gig.keystage.json"_s)));
 
         DocumentController second(*m_engine, *m_settings); // next start
         second.restoreLastSession();
         QVERIFY(!second.hasSetlist()); // nothing opens until the user picks it
         QVERIFY(second.lastError().isEmpty());
-        QCOMPARE(second.recentFiles().first(), path(u"gig.gigchain.json"_s)); // offered on the start screen
+        QCOMPARE(second.recentFiles().first(), path(u"gig.keystage.json"_s)); // offered on the start screen
     }
 
     void restoreLastSessionReopensTheFileWhenChosen()
     {
         QVERIFY(m_doc->addSong());
-        QVERIFY(m_doc->saveAs(path(u"gig.gigchain.json"_s)));
-        QVERIFY(m_doc->open(path(u"gig.gigchain.json"_s))); // remembers it
+        QVERIFY(m_doc->saveAs(path(u"gig.keystage.json"_s)));
+        QVERIFY(m_doc->open(path(u"gig.keystage.json"_s))); // remembers it
         m_settings->setValue(DocumentController::reopenLastSetlistKey(), true);
 
         DocumentController second(*m_engine, *m_settings);
         second.restoreLastSession();
-        QCOMPARE(second.filePath(), path(u"gig.gigchain.json"_s));
+        QCOMPARE(second.filePath(), path(u"gig.keystage.json"_s));
         QCOMPARE(second.setlist().songs.size(), std::size_t{2});
     }
 
     void restoreWithMissingFileReportsIt()
     {
-        m_settings->setValue(u"session/lastFile"_s, path(u"gone.gigchain.json"_s));
+        m_settings->setValue(u"session/lastFile"_s, path(u"gone.keystage.json"_s));
         m_settings->setValue(DocumentController::reopenLastSetlistKey(), true);
         DocumentController second(*m_engine, *m_settings);
         second.restoreLastSession();
-        QVERIFY(second.lastError().contains(u"gone.gigchain.json"_s));
+        QVERIFY(second.lastError().contains(u"gone.keystage.json"_s));
         QVERIFY(!second.hasSetlist()); // nothing is made up in its place
     }
 
     void recentSetlistsKeepTheLastFive()
     {
-        for (int i = 1; i <= 6; ++i) QVERIFY(m_doc->saveAs(path(u"set%1.gigchain.json"_s.arg(i))));
-        QVERIFY(m_doc->open(path(u"set3.gigchain.json"_s))); // opened again: moves to the top
+        for (int i = 1; i <= 6; ++i) QVERIFY(m_doc->saveAs(path(u"set%1.keystage.json"_s.arg(i))));
+        QVERIFY(m_doc->open(path(u"set3.keystage.json"_s))); // opened again: moves to the top
         const QStringList recent = m_doc->recentFiles();
         QCOMPARE(recent.size(), 5);
-        QCOMPARE(recent.first(), path(u"set3.gigchain.json"_s));
-        QCOMPARE(recent.count(path(u"set3.gigchain.json"_s)), 1); // no duplicates
-        QVERIFY(!recent.contains(path(u"set1.gigchain.json"_s)));  // the oldest dropped off
+        QCOMPARE(recent.first(), path(u"set3.keystage.json"_s));
+        QCOMPARE(recent.count(path(u"set3.keystage.json"_s)), 1); // no duplicates
+        QVERIFY(!recent.contains(path(u"set1.keystage.json"_s)));  // the oldest dropped off
 
         DocumentController next(*m_engine, *m_settings); // next start
         QCOMPARE(next.recentFiles(), recent);
 
-        QVERIFY(QFile::remove(path(u"set6.gigchain.json"_s)));
-        QVERIFY(!next.open(path(u"set6.gigchain.json"_s))); // moved or deleted
-        QVERIFY(!next.recentFiles().contains(path(u"set6.gigchain.json"_s)));
+        QVERIFY(QFile::remove(path(u"set6.keystage.json"_s)));
+        QVERIFY(!next.open(path(u"set6.keystage.json"_s))); // moved or deleted
+        QVERIFY(!next.recentFiles().contains(path(u"set6.keystage.json"_s)));
         QCOMPARE(next.recentSetlists().size(), 4); // its details went with it
     }
 
     void recentSetlistsShowTheirSongCountAndWhenOpened()
     {
         const QDateTime before = QDateTime::currentDateTime().addSecs(-1);
-        QVERIFY(m_doc->saveAs(path(u"gig.gigchain.json"_s)));
+        QVERIFY(m_doc->saveAs(path(u"gig.keystage.json"_s)));
         QVariantList recent = m_doc->recentSetlists();
         QCOMPARE(recent.size(), 1);
         QVariantMap entry = recent.first().toMap();
-        QCOMPARE(entry.value(u"path"_s).toString(), path(u"gig.gigchain.json"_s));
-        QCOMPARE(entry.value(u"name"_s).toString(), u"gig"_s); // no ".gigchain.json"
+        QCOMPARE(entry.value(u"path"_s).toString(), path(u"gig.keystage.json"_s));
+        QCOMPARE(entry.value(u"name"_s).toString(), u"gig"_s); // no ".keystage.json"
         QCOMPARE(entry.value(u"songs"_s).toInt(), 1);
         QVERIFY(entry.value(u"opened"_s).toDateTime() >= before);
 
@@ -667,7 +667,7 @@ private slots:
 
     void recentSetlistsFromBeforeDetailsStillShow()
     {
-        m_settings->setValue(u"session/recentFiles"_s, QStringList{path(u"old.gigchain.json"_s)});
+        m_settings->setValue(u"session/recentFiles"_s, QStringList{path(u"old.keystage.json"_s)});
         DocumentController next(*m_engine, *m_settings);
         const QVariantMap entry = next.recentSetlists().first().toMap();
         QCOMPARE(entry.value(u"name"_s).toString(), u"old"_s);
@@ -678,9 +678,9 @@ private slots:
     void savingKeepsEachPluginsSettings()
     {
         QVERIFY(m_doc->addChannel(u"spy/Piano.vst3"_s, u"Spy Piano"_s));
-        QVERIFY(m_doc->saveAs(path(u"gig.gigchain.json"_s)));
+        QVERIFY(m_doc->saveAs(path(u"gig.keystage.json"_s)));
         QCOMPARE(m_engine->storeCount, 1); // asked for the plugins' settings when saving
-        const auto saved = core::loadSetlistFile(path(u"gig.gigchain.json"_s));
+        const auto saved = core::loadSetlistFile(path(u"gig.keystage.json"_s));
         if (!saved) QFAIL("the saved setlist did not load");
         const auto& instrument = saved->songs.at(0).patches.at(0).channels.at(0).instrument;
         if (!instrument) QFAIL("the saved channel has no instrument");
@@ -778,7 +778,7 @@ private slots:
 
     void aPluginEditMarksTheSetlistUnsaved()
     {
-        QVERIFY(m_doc->saveAs(path(u"gig.gigchain.json"_s)));
+        QVERIFY(m_doc->saveAs(path(u"gig.keystage.json"_s)));
         QVERIFY(!m_doc->isDirty());
         EngineStatus status(*m_engine, *m_doc);
         m_engine->pluginEdited = true; // a knob turned in a plugin window
@@ -1138,9 +1138,9 @@ private slots:
     void chartIsSavedWithTheSetlist()
     {
         QVERIFY(m_doc->setSongChart(0, u"[G]Saved"_s));
-        QVERIFY(m_doc->saveAs(path(u"charts.gigchain.json"_s)));
+        QVERIFY(m_doc->saveAs(path(u"charts.keystage.json"_s)));
         DocumentController other(*m_engine, *m_settings);
-        QVERIFY(other.open(path(u"charts.gigchain.json"_s)));
+        QVERIFY(other.open(path(u"charts.keystage.json"_s)));
         QCOMPARE(other.currentChart(), u"[G]Saved"_s);
     }
 
@@ -1213,8 +1213,8 @@ private slots:
     void openingASetlistClearsTheHistory()
     {
         QVERIFY(m_doc->renameSong(0, u"First"_s));
-        QVERIFY(m_doc->saveAs(path(u"a.gigchain.json"_s)));
-        QVERIFY(m_doc->open(path(u"a.gigchain.json"_s)));
+        QVERIFY(m_doc->saveAs(path(u"a.keystage.json"_s)));
+        QVERIFY(m_doc->open(path(u"a.keystage.json"_s)));
         QVERIFY(!m_doc->canUndo());
         QVERIFY(!m_doc->canRedo());
     }
@@ -1243,7 +1243,7 @@ private slots:
         QVERIFY(!m_doc->setSongBackingTrack(0, QUrl::fromLocalFile(path(u"x.wav"_s))));
 
         QVERIFY(QDir().mkpath(path(u"show"_s)));
-        QVERIFY(m_doc->saveAs(path(u"show/set.gigchain"_s)));
+        QVERIFY(m_doc->saveAs(path(u"show/set.keystage"_s)));
         const QString elsewhere = path(u"music/Morning Light backing.wav"_s);
         QDir().mkpath(path(u"music"_s));
         {
@@ -1257,7 +1257,7 @@ private slots:
         QCOMPARE(QFileInfo(m_engine->track.path).absoluteFilePath(), QFileInfo(path(u"show/Morning Light backing.wav"_s)).absoluteFilePath());
         // Saved and read back with the song.
         QVERIFY(m_doc->save());
-        QVERIFY(m_doc->open(path(u"show/set.gigchain"_s)));
+        QVERIFY(m_doc->open(path(u"show/set.keystage"_s)));
         QCOMPARE(m_doc->songBackingTrack(), u"Morning Light backing.wav"_s);
         // Removing it stops it.
         QVERIFY(m_doc->setSongBackingTrack(0, QUrl()));
@@ -1960,7 +1960,7 @@ private slots:
         QCOMPARE(loops.selectorMode(), int(core::LoopControls::Absolute));
 
         // Saved with the setlist and read back.
-        QVERIFY(m_doc->saveAs(path(u"loops.gigchain"_s)));
+        QVERIFY(m_doc->saveAs(path(u"loops.keystage"_s)));
         const QString saved = m_doc->filePath(); // (with the setlist ending)
         m_doc->newSetlist();
         QVERIFY(!m_doc->loopControls().selector.isSet());

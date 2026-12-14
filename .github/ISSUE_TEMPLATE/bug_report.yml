@@ -6,8 +6,8 @@ body:
     attributes:
       value: |
         Thanks for taking the time to report this. Please check
-        [Troubleshooting](https://github.com/xDarkzx/GigChain-Keys/blob/main/docs/help/troubleshooting.md)
-        and the [open issues](https://github.com/xDarkzx/GigChain-Keys/issues) first.
+        [Troubleshooting](https://github.com/elicastillo63/KeyStage/blob/main/docs/help/troubleshooting.md)
+        and the [open issues](https://github.com/elicastillo63/KeyStage/issues) first.
         **Security problems:** do not report them here; see SECURITY.md.
   - type: textarea
     id: what-happened
@@ -29,7 +29,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: GigChain Keys version
+      label: KeyStage version
       description: Help → About shows it.
       placeholder: "0.1.0"
     validations:
@@ -74,7 +74,7 @@ body:
     attributes:
       label: Log file
       description: |
-        Drag the log file here. Windows: `%LOCALAPPDATA%\GigChain\GigChain Keys\logs\GigChainKeys.log`.
+        Drag the log file here. Windows: `%LOCALAPPDATA%\KeyStage\KeyStage\logs\KeyStage.log`.
         After a crash, attach the report from the `crash-reports` folder next to it.
         (Other systems: see SUPPORT.md.)
   - type: textarea

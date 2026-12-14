@@ -106,7 +106,7 @@ jobs:
       - name: Upload the AppImage and the .deb
         uses: actions/upload-artifact@v7
         with:
-          name: GigChain-Keys-linux-x86_64
+          name: KeyStage-linux-x86_64
           path: |
             dist/*.AppImage
             dist/*.deb

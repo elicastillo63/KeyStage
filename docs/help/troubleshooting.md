@@ -38,7 +38,7 @@ instrument.
 - **Switched off after a crash:** a plugin that crashed while loading is not
   loaded again, so it cannot take the app down. **Settings > Plugins** lists
   them; **Try again** after updating the plugin.
-- **Not in the list:** GigChain Keys plays **VST3** plugins only. Check the
+- **Not in the list:** KeyStage plays **VST3** plugins only. Check the
   plugin is installed as VST3 (in *C:\Program Files\Common Files\VST3* on
   Windows). Also check **Show hidden instruments**.
 - A song whose plugin is missing says so on its channel; the rest of the song

@@ -8,12 +8,12 @@ call document addSong
 mark
 call document addChannel "C:/Program Files/Common Files/VST3/Arturia/Analog Lab V.vst3" "Analog Lab V"
 wait "Plugin Analog Lab V ready in" 60000 $mark
-call document saveAs "$tmp/issue57.gigchain.json"
+call document saveAs "$tmp/issue57.keystage.json"
 expect result == true
 
 # Switched off, as a crash while loading would, and the app started again with the song.
 guard-block "C:/Program Files/Common Files/VST3/Arturia/Analog Lab V.vst3"
-restart "$tmp/issue57.gigchain.json"
+restart "$tmp/issue57.keystage.json"
 status
 expect blockedPlugins contains Analog Lab V
 expect loadedPlugins == 0

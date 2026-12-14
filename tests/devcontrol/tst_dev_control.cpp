@@ -349,9 +349,9 @@ private slots:
     // launches'), so a check reads only what this start wrote.
     void aLaunchMarkLeavesOutEarlierLaunches()
     {
-        qInfo("GigChain Keys 0.0.1 starting; log: an earlier launch");
+        qInfo("KeyStage 0.0.1 starting; log: an earlier launch");
         qWarning("Earlier launch: a warning not to be found");
-        qInfo("GigChain Keys 0.0.2 starting; log: this launch");
+        qInfo("KeyStage 0.0.2 starting; log: this launch");
         qWarning("This launch: a warning to be found");
         DevClient client(m_name);
         const QJsonObject launch = client.ask(u"mark"_s, {u"launch"_s});

@@ -66,10 +66,10 @@ private slots:
         QVERIFY2(running.listen().has_value(), "could not listen");
         QSignalSpy opened(&running, &SingleInstance::opened);
 
-        auto handed = startAgain(name, u"C:/Gigs/Friday Night (late).gigchain"_s);
+        auto handed = startAgain(name, u"C:/Gigs/Friday Night (late).keystage"_s);
         QTRY_COMPARE(opened.size(), 1);
         QVERIFY(handed.get());
-        QCOMPARE(opened.at(0).at(0).toString(), u"C:/Gigs/Friday Night (late).gigchain"_s);
+        QCOMPARE(opened.at(0).at(0).toString(), u"C:/Gigs/Friday Night (late).keystage"_s);
 
         // Started again with no setlist: the running app only comes to the front.
         handed = startAgain(name, QString());
@@ -86,7 +86,7 @@ private slots:
         QVERIFY(running.first());
         QVERIFY(running.listen().has_value());
         QSignalSpy opened(&running, &SingleInstance::opened);
-        const QString path = u"C:/Música/Répertoire — 日本.gigchain"_s;
+        const QString path = u"C:/Música/Répertoire — 日本.keystage"_s;
         auto handed = startAgain(name, path);
         QTRY_COMPARE(opened.size(), 1);
         QVERIFY(handed.get());
@@ -185,7 +185,7 @@ private slots:
         SingleInstance running(name);
         QVERIFY(running.first());
         QTest::ignoreMessage(QtWarningMsg, QRegularExpression(u"Could not reach the running app"_s));
-        QVERIFY(!SingleInstance(name).handOver(u"C:/Gigs/x.gigchain"_s));
+        QVERIFY(!SingleInstance(name).handOver(u"C:/Gigs/x.keystage"_s));
     }
 
     // A setlist opened from the system's file manager (the Mac's Finder:
@@ -197,10 +197,10 @@ private slots:
         QVERIFY(running.first());
         QVERIFY(running.listen().has_value());
         QSignalSpy opened(&running, &SingleInstance::opened);
-        QFileOpenEvent event(u"/Users/me/Gigs/Friday.gigchain.json"_s);
+        QFileOpenEvent event(u"/Users/me/Gigs/Friday.keystage.json"_s);
         QCoreApplication::sendEvent(QCoreApplication::instance(), &event);
         QCOMPARE(opened.size(), 1);
-        QCOMPARE(opened.at(0).at(0).toString(), u"/Users/me/Gigs/Friday.gigchain.json"_s);
+        QCOMPARE(opened.at(0).at(0).toString(), u"/Users/me/Gigs/Friday.keystage.json"_s);
 
         QFileOpenEvent notAFile(QUrl(u"https://example.com/x"_s)); // (only files open; said)
         QTest::ignoreMessage(QtWarningMsg, QRegularExpression(u"not a file: https://example.com/x"_s));

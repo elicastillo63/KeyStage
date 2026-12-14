@@ -35,7 +35,7 @@ LANGUAGES = ["hi", "pt_BR", "es", "id", "de", "fr", "ru", "ja", "ko", "zh_CN"]
 PLURALS = {"hi": 2, "pt_BR": 2, "es": 2, "id": 1, "de": 2, "fr": 2, "ru": 3, "ja": 1, "ko": 1, "zh_CN": 1}
 
 # Never translated: kept, letter for letter, wherever the English has them.
-KEEP = ["GigChain Keys", "GigChain", "MainStage", "Windows", "macOS", "Linux", "VST3", "VST", "MIDI", "GitHub",
+KEEP = ["KeyStage", "GigChain Keys", "GigChain", "MainStage", "Windows", "macOS", "Linux", "VST3", "VST", "MIDI", "GitHub",
         "Discord", "Buy Me a Coffee", "Piano Pro", "Pads Pro", "Saw Stack Pro", "Sustain Pads", "SoundFont",
         "ASIO", "WASAPI", "PipeWire", "JACK", "PulseAudio", "ALSA", "Core Audio", "OTT", "ChordPro", "Wine",
         "yabridge", "Bluetooth", "USB"]

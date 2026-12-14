@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sets up a Linux machine (or WSL) to build GigChain Keys. Safe to run again.
+# Sets up a Linux machine (or WSL) to build KeyStage. Safe to run again.
 #
 #   sudo bash tools/setup-linux.sh --system   system packages, GCC 13, Clang 15 and 18, Surge XT (root)
 #   bash tools/setup-linux.sh --user          CMake, Qt 6.10.2, vcpkg (your user)
@@ -78,7 +78,7 @@ check() {
     export PATH="$HOME/.local/bin:$PATH"
     local missing=0
     report() { if [ -n "$2" ]; then echo "  $1: $2"; else echo "  $1: MISSING"; missing=1; fi; }
-    echo "GigChain Keys build tools:"
+    echo "KeyStage build tools:"
     report "g++-13" "$(g++-13 --version 2>/dev/null | head -1 || true)"
     report "cmake" "$(cmake --version 2>/dev/null | head -1 || true)"
     report "ninja" "$(ninja --version 2>/dev/null || true)"

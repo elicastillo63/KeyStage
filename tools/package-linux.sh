@@ -5,8 +5,8 @@
 # what it links against is that old or older, so newer systems run it.
 #   bash tools/package-linux.sh             build, test, stage, check, pack
 #   bash tools/package-linux.sh --skip-tests only when the same commit was just tested
-# Out: dist/GigChainKeys-<version>-x86_64.AppImage and
-#      dist/gigchain-keys_<version>_amd64.deb
+# Out: dist/KeyStage-<version>-x86_64.AppImage and
+#      dist/keystage_<version>_amd64.deb
 #
 # Steps: Release build -> ctest -> cmake --install into an AppDir ->
 # linuxdeploy with its Qt plugin (Qt's libraries, plugins and the QML the app
@@ -32,8 +32,8 @@ EXE="$(branding PRODUCT_EXECUTABLE)"
 VERSION="$(branding PRODUCT_VERSION)"
 EXT="$(branding PRODUCT_FILE_EXTENSION)"
 WEBSITE="$(branding PRODUCT_WEBSITE)"
-NAME="GigChain Keys"           # (branding.cmake's PRODUCT_NAME)
-PACKAGE=gigchain-keys          # the .deb's name, the desktop file's and the icon's
+NAME="KeyStage"           # (branding.cmake's PRODUCT_NAME)
+PACKAGE=keystage               # the .deb's name, the desktop file's and the icon's
 [ -n "$EXE" ] && [ -n "$VERSION" ] || { echo "Could not read the name and version from branding.cmake" >&2; exit 1; }
 
 step() { echo "== $*"; }
@@ -220,7 +220,7 @@ ARCH=x86_64 appimagetool-x86_64.AppImage --no-appstream "$APPDIR" "$APPIMAGE" >/
 chmod +x "$APPIMAGE"
 
 # ------------------------------------------------------------ the .deb
-# The same files under /opt/gigchain-keys; a command on the PATH, the menu
+# The same files under /opt/keystage; a command on the PATH, the menu
 # entry, the icon and the file type where the desktop finds them (dpkg's
 # triggers refresh the menus and file types).
 step deb

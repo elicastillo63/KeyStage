@@ -2,7 +2,7 @@
 
 A **setlist** is your night: the songs in the order you play them, each with
 its own sounds, chart and tempo. It is saved as one file
-(*name*.gigchain.json) that you can copy to another computer or keep as a
+(*name*.keystage) that you can copy to another computer or keep as a
 backup.
 
 ## Start, open and save

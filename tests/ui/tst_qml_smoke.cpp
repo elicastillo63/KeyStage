@@ -398,7 +398,7 @@ class TestQmlSmoke : public QObject
             for (const auto& [id, instrument] : instruments) QVERIFY(doc.addChannel(id, instrument));
             if (song == 2) QVERIFY(doc.addEffect(0, u"fake.delay"_s, u"Delay"_s));
         }
-        QVERIFY(doc.saveAs(m_dir->filePath(u"Saturday Gig.gigchain.json"_s))); // (the title bar names it)
+        QVERIFY(doc.saveAs(m_dir->filePath(u"Saturday Gig.keystage.json"_s))); // (the title bar names it)
     }
     // A song as a chord website shows it (chords on their own lines), for pasting.
     static QString demoPastedSong()
@@ -3320,7 +3320,7 @@ Window {
         ui::DocumentController& doc = m_session->document();
         QVERIFY(doc.addSong());
         QVERIFY(doc.selectPatch(0, 0));
-        QVERIFY(doc.saveAs(m_dir->filePath(u"Stems.gigchain.json"_s))); // (stems are kept in its folder)
+        QVERIFY(doc.saveAs(m_dir->filePath(u"Stems.keystage.json"_s))); // (stems are kept in its folder)
         QFile wav(m_dir->filePath(u"click.wav"_s));
         QVERIFY(wav.open(QIODevice::WriteOnly));
         QVERIFY(wav.write(QByteArray(64, '\0')) == 64);
@@ -4219,7 +4219,7 @@ Window {
         toEdit(0);
         m_overlay->setProperty("logo", 1.0);
         m_overlay->setProperty("logoLine", u"Free  ·  Open source"_s);
-        m_overlay->setProperty("logoLine2", u"github.com/xDarkzx/GigChain-Keys"_s);
+        m_overlay->setProperty("logoLine2", u"github.com/elicastillo63/KeyStage"_s);
         QTest::qWait(600);
         if (begin(u"11"_s)) end();
     }
@@ -4270,7 +4270,7 @@ Window {
             QVERIFY(doc.addChannel(u"builtin:saw-stack-pro"_s, u"Saw Stack Pro"_s));
         }
         if (!closeUpShort) QVERIFY(doc.addChannel(u"builtin:piano-pro"_s, u"Piano Pro"_s));
-        QVERIFY(doc.saveAs(m_dir->filePath(u"Saturday Gig.gigchain.json"_s))); // (the title bar names it)
+        QVERIFY(doc.saveAs(m_dir->filePath(u"Saturday Gig.keystage.json"_s))); // (the title bar names it)
         doc.setSelectedChannel(0);
         auto* tabs = w->findChild<QObject*>(u"mainTabs"_s);
         QVERIFY(tabs != nullptr);
@@ -4366,8 +4366,8 @@ Window {
             p.setPen(QColor(0x4c, 0xc3, 0xff));
             p.setFont(font(30, true));
             p.drawText(QRectF(0, 160, kFrame.width(), 44), Qt::AlignCenter,
-                       soundFontShort ? u"GigChain Keys  ·  SoundFont Player"_s
-                                      : (enhanceShort ? u"GigChain Keys  ·  Enhance"_s : u"GigChain Keys  ·  Detach & Reattach"_s));
+                       soundFontShort ? u"KeyStage  ·  SoundFont Player"_s
+                                      : (enhanceShort ? u"KeyStage  ·  Enhance"_s : u"KeyStage  ·  Detach & Reattach"_s));
             const QImage app = w->grabWindow();
             screen(p, top, closeUpShort ? u"THE APP"_s : u"SCREEN 1  ·  THE APP"_s);
             p.drawImage(top, app);
@@ -4458,7 +4458,7 @@ Window {
                 p.drawText(QRectF(0, 1240, kFrame.width(), 80), Qt::AlignCenter, u"Free  ·  Open source"_s);
                 p.setPen(QColor(0x4c, 0xc3, 0xff));
                 p.setFont(font(40, true));
-                p.drawText(QRectF(0, 1330, kFrame.width(), 60), Qt::AlignCenter, u"github.com/xDarkzx/GigChain-Keys"_s);
+                p.drawText(QRectF(0, 1330, kFrame.width(), 60), Qt::AlignCenter, u"github.com/elicastillo63/KeyStage"_s);
                 p.setOpacity(1.0);
             }
             return frame;
@@ -4977,7 +4977,7 @@ Window {
             toEdit(0);
             m_overlay->setProperty("logo", 1.0);
             m_overlay->setProperty("logoLine", u"Free  ·  Open source"_s);
-            m_overlay->setProperty("logoLine2", u"github.com/xDarkzx/GigChain-Keys"_s);
+            m_overlay->setProperty("logoLine2", u"github.com/elicastillo63/KeyStage"_s);
             QTest::qWait(600);
             if (begin(key)) {
                 if (hold > 0.0) at(scene.value(u"duration"_s).toDouble() + 0.45 + hold);
@@ -5748,7 +5748,7 @@ Window {
                 press(shownOne(u"panelAddPart"_s), Qt::LeftButton, 450);
                 QTest::qWait(500);
                 // (The instruments are grouped by maker: the demo's are in its own.)
-                if (const QQuickItem* maker = entry(u"GigChain Demo"_s)) {
+                if (const QQuickItem* maker = entry(u"KeyStage Demo"_s)) {
                     press(maker, Qt::LeftButton, 400);
                     QTest::qWait(400);
                 }
@@ -6261,7 +6261,7 @@ Window {
                         unspot();
                         m_overlay->setProperty("logo", 1.0);
                         m_overlay->setProperty("logoLine", u"Free  ·  Open source"_s);
-                        m_overlay->setProperty("logoLine2", u"github.com/xDarkzx/GigChain-Keys"_s);
+                        m_overlay->setProperty("logoLine2", u"github.com/elicastillo63/KeyStage"_s);
                     });
                 }
                 std::ranges::stable_sort(actions, {}, &Action::at);

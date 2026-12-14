@@ -116,7 +116,7 @@ private slots:
     // Someone who used an earlier version: What's new (no welcome), once per version.
     void anUpdateShowsWhatsNewOncePerVersion()
     {
-        m_settings->setValue(u"session/lastFile"_s, u"C:/gig.gigchain"_s); // (they had used it)
+        m_settings->setValue(u"session/lastFile"_s, u"C:/gig.keystage"_s); // (they had used it)
         auto updated = start();
         QVERIFY(!updated->welcomeDue());
         QVERIFY(updated->whatsNewDue());

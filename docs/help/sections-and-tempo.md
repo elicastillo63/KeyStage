@@ -2,7 +2,7 @@
 
 A song rarely uses the same sound all the way through: maybe just a piano in
 the verse, strings joining in the chorus, a synth lead in the solo. In
-GigChain Keys the song's **chart sections** decide this, and they can change
+KeyStage the song's **chart sections** decide this, and they can change
 **by themselves** as the song plays.
 
 ## What each section plays
