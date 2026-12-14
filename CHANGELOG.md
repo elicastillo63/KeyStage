@@ -1,10 +1,10 @@
 # Changelog
 
-What changed in each version of GigChain Keys, newest first. The format
+What changed in each version of KeyStage (based on GigChain Keys), newest first. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 are numbered as described in [docs/RELEASING.md](docs/RELEASING.md).
 Downloads for every version are on the
-[Releases](https://github.com/xDarkzx/GigChain-Keys/releases) page.
+[Releases](https://github.com/elicastillo63/KeyStage/releases) page.
 
 ## [Unreleased]
 
@@ -32,6 +32,14 @@ Downloads for every version are on the
   AI control window (the robot button), with **Stop all AI** to cut them all
   off. It only listens on your own computer: nothing is opened to the
   network. See Help > AI control.
+
+## [0.14.1] - 2026-12-14
+
+### Changed
+
+- **KeyStage.** The app has a new name, icon and splash screen. Settings and
+  setlists from GigChain Keys carry over the first time it starts, and its
+  setlists are now `.keystage` files.
 
 ## [0.14.0] - 2026-12-07 (alpha)
 
